@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Placeholder playable</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        background: #fff4f1;
+        font-family: system-ui, sans-serif;
+        color: #1a1a1a;
+        text-align: center;
+      }
+      button {
+        width: 9rem;
+        height: 9rem;
+        border: 0;
+        border-radius: 2rem;
+        background: #ff4d2e;
+        color: #fff;
+        font: 700 2.5rem system-ui, sans-serif;
+        cursor: pointer;
+        transition: transform 0.1s;
+      }
+      button:active {
+        transform: scale(0.92);
+      }
+      p {
+        margin: 1.5rem 1rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <button type="button">0</button>
+      <p>PLACEHOLDER playable: tap the square.</p>
+    </div>
+    <script>
+      const button = document.querySelector("button");
+      let taps = 0;
+      button.addEventListener("click", () => {
+        taps += 1;
+        button.textContent = taps;
+      });
+    </script>
+  </body>
+</html>

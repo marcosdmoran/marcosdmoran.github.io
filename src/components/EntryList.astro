@@ -1,0 +1,22 @@
+---
+import { formatDate } from "../journal.js";
+
+const { entries } = Astro.props;
+---
+
+{
+  entries.length === 0 ? (
+    <p class="empty">Nothing published yet.</p>
+  ) : (
+    <ul class="entries">
+      {entries.map((entry) => (
+        <li>
+          <a href={`/journal/${entry.id}/`}>
+            <time datetime={entry.data.date}>{formatDate(entry.data.date)}</time>
+            <span>{entry.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

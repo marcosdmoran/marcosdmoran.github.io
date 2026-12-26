@@ -3,6 +3,7 @@ dist/
 .astro/
 .env
 src/content/journal/
+public/journal-images/
 
 .claude/
 CLAUDE.md

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import { formatDate } from "../../journal.js";
 
 export async function getStaticPaths() {
   const entries = await getCollection("journal");
@@ -9,13 +10,15 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const date = new Date(entry.data.date).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" });
 ---
 
-<Base title={entry.data.title}>
+<Base title={entry.data.title} type="article">
+  <a class="back" href="/journal/">← Journal</a>
   <article>
+    <p class="label"><time datetime={entry.data.date}>{formatDate(entry.data.date)}</time></p>
     <h1>{entry.data.title}</h1>
-    <p><time datetime={entry.data.date}>{date}</time></p>
-    <Content />
+    <div class="prose">
+      <Content />
+    </div>
   </article>
 </Base>

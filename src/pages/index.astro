@@ -1,11 +1,42 @@
 ---
 import Base from "../layouts/Base.astro";
-import { sections } from "../sections.js";
+import EntryList from "../components/EntryList.astro";
+import { journalEntries } from "../journal.js";
+
+const latest = (await journalEntries()).slice(0, 3);
 ---
 
 <Base>
-  <h1>PLACEHOLDER: one line on who I am and what I do in mobile ads.</h1>
-  <ul>
-    {sections.map((section) => <li><a href={section.path}>{section.name}</a></li>)}
-  </ul>
+  <p class="label">Lorem ipsum · Dolor sit</p>
+  <h1>Lorem ipsum dolor sit amet, consectetur adipiscing.</h1>
+  <p class="lead">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+  <div class="actions">
+    <a class="button" href="/journal/">Read the journal</a>
+    <a class="button quiet" href="/about/">About</a>
+  </div>
+
+  <section class="block">
+    <div class="cards">
+      <div class="card">
+        <h3>Lorem ipsum</h3>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
+      </div>
+      <div class="card">
+        <h3>Dolor sit</h3>
+        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa.</p>
+      </div>
+      <div class="card">
+        <h3>Amet elit</h3>
+        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <h2>Latest from the journal</h2>
+      <a href="/journal/">All entries</a>
+    </div>
+    <EntryList entries={latest} />
+  </section>
 </Base>
