@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const entries = (await getCollection("journal")).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
+---
+
+<Base title="Journal">
+  <h1>Journal</h1>
+  {entries.length === 0 && <p>Nothing published yet.</p>}
+  <ul>
+    {
+      entries.map((entry) => (
+        <li>
+          <a href={`/journal/${entry.id}/`}>{entry.data.title}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

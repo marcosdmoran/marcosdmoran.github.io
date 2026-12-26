@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { sections } from "../sections.js";
+---
+
+<Base>
+  <h1>PLACEHOLDER: one line on who I am and what I do in mobile ads.</h1>
+  <ul>
+    {sections.map((section) => <li><a href={section.path}>{section.name}</a></li>)}
+  </ul>
+</Base>

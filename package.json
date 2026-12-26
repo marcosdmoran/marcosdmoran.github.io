@@ -1,0 +1,16 @@
+{
+  "name": "website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "sync": "node --env-file-if-exists=.env scripts/sync-notion.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.35.2",
+    "astro": "^7.5.3",
+    "notion-to-md": "^3.1.12"
+  }
+}

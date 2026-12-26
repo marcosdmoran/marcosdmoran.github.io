@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="Placeholder tool">
+  <h1>Placeholder tool</h1>
+  <p>PLACEHOLDER: a stand-in to show how a tool page works. It counts the characters you type.</p>
+  <label>
+    Text
+    <input id="text" type="text" />
+  </label>
+  <p><output id="count">0</output> characters</p>
+</Base>
+
+<script>
+  const input = document.getElementById("text");
+  const count = document.getElementById("count");
+  input.addEventListener("input", () => {
+    count.textContent = String(input.value.length);
+  });
+</script>

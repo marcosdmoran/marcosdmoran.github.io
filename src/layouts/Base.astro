@@ -1,0 +1,64 @@
+---
+import { sections } from "../sections.js";
+
+const { title } = Astro.props;
+const pageTitle = title ? `${title} · PLACEHOLDER NAME` : "PLACEHOLDER NAME";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header>
+      <a class="home" href="/">PLACEHOLDER NAME</a>
+      <nav>
+        {sections.map((section) => <a href={section.path}>{section.name}</a>)}
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  body {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  nav {
+    display: flex;
+    gap: 1rem;
+  }
+  .home {
+    font-weight: bold;
+  }
+  a {
+    color: inherit;
+  }
+  img,
+  iframe {
+    max-width: 100%;
+  }
+  pre {
+    overflow-x: auto;
+  }
+</style>

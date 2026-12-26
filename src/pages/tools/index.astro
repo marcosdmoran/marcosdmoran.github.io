@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import { tools } from "../../tools.js";
+---
+
+<Base title="Tools">
+  <h1>Tools</h1>
+  <ul>
+    {
+      tools.map((tool) => (
+        <li>
+          <a href={`/tools/${tool.slug}/`}>{tool.name}</a>: {tool.description}
+        </li>
+      ))
+    }
+  </ul>
+</Base>
